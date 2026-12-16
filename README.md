@@ -51,4 +51,4 @@ Coming soon.
 ## About me
 
 Minahil, Institute of Space Technology (IST)
-Reg. No: <your reg number> | Section: <your section>
+Reg. No: <250901026> | AI-02
