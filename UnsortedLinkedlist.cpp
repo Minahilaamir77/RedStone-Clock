@@ -1,73 +1,165 @@
-#include<iostream>
+
+#include <iostream>
+#include "Event.h"
 using namespace std;
 
-struct events {
-    int id;
-    long long tick;
-    unsigned long long sequence;
-    int type;
-    int x, y, z;
-};
-
 struct node {
-    events event;
+    Event event;
     node* next;
 };
 
 class UnsortedList {
 private:
-
-   
     node* head;
-    node*tail;
+    node* tail;
     int size;
 
 public:
 
-    UnsortedList(){
-        head=NULL;
-    tail=NULL;    };                 // Constructor
-    ~UnsortedList(){};                // Destructor
+    UnsortedList() {
+        head = NULL;
+        tail = NULL;
+        size = 0;  // Initialise the list as empty.
+    }
 
-    void insert(){
-        node*newnode=new node;
-        if(head==NULL){
-            head=newnode;
-            return;
-        }
-        node*current=head;
-        while(current!=NULL){
-current=current->next;
-        }
-        current->next=newnode;
-    }      // Add a new event
-     findNext(){
-if(head==NULL){
-    cout<<"the list is empty "<<endl;
-    return;
-}
-cout<<"The next event to deal with is "<<head->event<<" ";
+    ~UnsortedList() {
+        node* current = head;
 
-    }             // Find the event due earliest
-    event processNext(){
-        if(head==NULL){
-    cout<<"the list is empty "<<endl;
-    return;
-}
-if(head->next==NULL){
-    cout<<"The next event to deal with is "<<head->event<<" ";
-    delete head;
-}
-    }           // Remove and return the next event
-    bool cancel(int id){
-        node*current=head;
-        while(event->=id){
-            current=current->next;
+        while (current != NULL) {
+            node* temp = current;
+            current = current->next;
+            delete temp;  // Free all remaining nodes.
         }
-    };             // Remove an event using its ID
-    bool reschedule(int id, long long newTick); // Change an event's scheduled tick
+    }
 
-    bool isEmpty();                 // Check whether the list is empty
-    int getSize();                  // Return the number of events
-    void display();                 // Display scheduled events
+    void insert(Event event) {
+        node* newnode = new node;
+
+        newnode->event = event; 
+        newnode->next = NULL;
+
+        if (head == NULL) {
+            head = newnode;
+            tail = newnode;  // First node is both head and tail.
+        }
+        else {
+            tail->next = newnode;  // Attach at the end.
+            tail = newnode;        // Update tail.
+        }
+
+        size++;
+    }
+
+    Event findNext() {
+        if (head == NULL) {
+            cout << "The list is empty." << endl;
+            return Event{-1, 0, 0, 0, 0, 0, 0};
+        }
+
+        node* current = head;
+        node* earliest = head;
+
+        while (current != NULL) {
+
+            if (current->event.tick < earliest->event.tick ||
+                (current->event.tick == earliest->event.tick &&
+                 current->event.sequence < earliest->event.sequence)) {
+
+                earliest = current;
+            }
+
+            current = current->next;
+        }
+
+        return earliest->event;
+    }
+
+    Event processNext() {
+        if (head == NULL) {
+            cout << "The list is empty." << endl;
+            return Event{-1, 0, 0, 0, 0, 0, 0};
+        }
+
+        node* current = head;
+        node* previous = NULL;
+        node* earliest = head;
+        node* earliestPrevious = NULL;
+
+        while (current != NULL) {
+
+            if (current->event.tick < earliest->event.tick ||
+                (current->event.tick == earliest->event.tick &&
+                 current->event.sequence < earliest->event.sequence)) {
+
+                earliest = current;
+                earliestPrevious = previous;
+            }
+
+            previous = current;
+            current = current->next;
+        }
+
+        Event result = earliest->event;  // Save before deleting the node.
+
+        if (earliestPrevious == NULL) {
+            head = earliest->next;
+        }
+        else {
+            earliestPrevious->next = earliest->next;
+        }
+
+        if (earliest == tail) {
+            tail = earliestPrevious;
+        }
+
+        delete earliest;
+        size--;
+
+        if (head == NULL) {
+            tail = NULL;
+        }
+
+        return result;
+    }
+
+    bool cancel(int id) {
+        node* current = head;
+        node* previous = NULL;
+
+        while (current != NULL) {
+
+            if (current->event.id == id) {
+
+                if (previous == NULL) {
+                    head = current->next;
+                }
+                else {
+                    previous->next = current->next;
+                }
+
+                if (current == tail) {
+                    tail = previous;
+                }
+
+                delete current;
+                size--;
+
+                if (head == NULL) {
+                    tail = NULL;
+                }
+
+                return true;
+            }
+
+            previous = current;
+            current = current->next;
+        }
+
+        return false;
+    }
+
+    bool reschedule(int id, long long newTick);
+    bool isEmpty();
+    int getSize();
+    void display();
 };
