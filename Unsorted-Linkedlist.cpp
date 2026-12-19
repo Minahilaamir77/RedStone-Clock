@@ -137,8 +137,8 @@ public:
 
             if (current->event.id == id) {
 
-                // Skip the node that needs to be removed.
-                if (previous == NULL) {
+                if (previous == NULL) {  // Skip the node that needs to be removed.
+
                     head = current->next;
                 }
                 else {
