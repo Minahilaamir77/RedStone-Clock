@@ -1,5 +1,6 @@
 
-#include <iostream>
+
+//tick =so like a timer tht never stops and is used as a referance for other tasks#include <iostream>
 #include "Event.h"
 using namespace std;
 
@@ -48,7 +49,7 @@ public:
         }
 
         size++;
-    }
+    }id
 
     Event findNext() {
         if (head == NULL) {
@@ -77,7 +78,7 @@ public:
     Event processNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0, 0};//give default values
         }
 
         node* current = head;
