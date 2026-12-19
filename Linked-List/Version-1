@@ -1,1 +1,23 @@
 
+#include<iostream>
+using namespace std;
+
+struct node{
+    int data;
+    node *next;
+
+};
+
+class  Linkedlist{
+    public:
+
+node*head;
+node*current;
+Linkedlist(){
+    head=NULL;
+    current=NULL;
+}
+void if_empty(){
+    if
+}
+};
