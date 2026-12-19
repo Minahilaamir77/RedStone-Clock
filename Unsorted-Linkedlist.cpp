@@ -53,7 +53,7 @@ public:
     Event findNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0, 0, 0}; // Added duration field.
         }
 
         node* current = head;
@@ -83,7 +83,7 @@ public:
     Event processNext() {//the event to be dealt with a.k.a delete 
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0, 0, 0}; 
         }
 
         node* current = head;
@@ -91,8 +91,8 @@ public:
         node* earliest = head;
         node* earliestPrevious = NULL;
 
-        // Find the earliest event and remember the node before it.
-        while (current != NULL) {
+        while (current != NULL) {  // Find the earliest event and remember the node before it.
+
 
             if (current->event.tick < earliest->event.tick ||
                 (current->event.tick == earliest->event.tick &&
@@ -202,11 +202,13 @@ public:
 
         cout << "\nScheduled Events:\n";
 
-        // Display events in their current insertion order.
-        while (current != NULL) {
+        while (current != NULL) {        // Display events in their current insertion order.
+
 
             cout << "ID: " << current->event.id
                  << " | Tick: " << current->event.tick
+                 << " | Duration: " << current->event.duration
+                 << " | Completion Tick: " << current->event.tick + current->event.duration
                  << " | Sequence: " << current->event.sequence
                  << " | Type: " << current->event.type
                  << " | Position: (" << current->event.x

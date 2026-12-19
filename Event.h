@@ -9,7 +9,8 @@ enum class EventType {
 
 struct Event {
     int id;
-    long long tick;
+    long long tick;       // Start tick
+    long long duration;   // How long the event takes
     unsigned long long sequence;
     EventType type;
 };

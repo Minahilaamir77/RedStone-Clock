@@ -1,4 +1,4 @@
-//2 added functionalities and 2 removed functionalities 
+
 #include <iostream>
 #include "Event.h"
 using namespace std;
@@ -76,7 +76,7 @@ public:
     Event findNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0, 0, 0};
         }
 
         return head->event;
@@ -85,7 +85,7 @@ public:
     Event processNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0, 0, 0}; // Added duration field.
         }
 
         node* temp = head;
@@ -188,6 +188,8 @@ public:
 
             cout << "ID: " << current->event.id
                  << " | Tick: " << current->event.tick
+                 << " | Duration: " << current->event.duration
+                 << " | Completion Tick: " << current->event.tick + current->event.duration
                  << " | Sequence: " << current->event.sequence
                  << " | Type: " << current->event.type
                  << " | Position: (" << current->event.x
