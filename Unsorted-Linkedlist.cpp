@@ -1,6 +1,5 @@
 
-
-//tick =so like a timer tht never stops and is used as a referance for other tasks#include <iostream>
+#include <iostream>
 #include "Event.h"
 using namespace std;
 
@@ -36,7 +35,7 @@ public:
     void insert(Event event) {
         node* newnode = new node;
 
-        newnode->event = event; 
+        newnode->event = event;
         newnode->next = NULL;
 
         if (head == NULL) {
@@ -45,22 +44,28 @@ public:
         }
         else {
             tail->next = newnode;  // Attach at the end.
-            tail = newnode;        // Update tail.
+            tail = newnode;
         }
 
         size++;
-    }id
+    }
 
     Event findNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0};
+            return Event{-1, 0, 0, 0, 0, 0};
         }
 
         node* current = head;
         node* earliest = head;
 
-        while (current != NULL) {
+        
+        while (current != NULL) {// current will traverse all the nodes
+            //previous is the prev node of current
+            //earliest shows the latest smallest tick node 
+            //tick is like a timer tht never stops and 
+            //is used as a referance for other tasks
+
 
             if (current->event.tick < earliest->event.tick ||
                 (current->event.tick == earliest->event.tick &&
@@ -72,13 +77,13 @@ public:
             current = current->next;
         }
 
-        return earliest->event;
+        return earliest->event;  // Return without removing the event.
     }
 
-    Event processNext() {
+    Event processNext() {//the event to be dealt with a.k.a delete 
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0};//give default values
+            return Event{-1, 0, 0, 0, 0, 0};
         }
 
         node* current = head;
@@ -86,6 +91,7 @@ public:
         node* earliest = head;
         node* earliestPrevious = NULL;
 
+        // Find the earliest event and remember the node before it.
         while (current != NULL) {
 
             if (current->event.tick < earliest->event.tick ||
@@ -123,7 +129,7 @@ public:
         return result;
     }
 
-    bool cancel(int id) {
+    bool cancel(int id) {//deleting the event before it starts the tick process
         node* current = head;
         node* previous = NULL;
 
@@ -131,6 +137,7 @@ public:
 
             if (current->event.id == id) {
 
+                // Skip the node that needs to be removed.
                 if (previous == NULL) {
                     head = current->next;
                 }
@@ -159,8 +166,55 @@ public:
         return false;
     }
 
-    bool reschedule(int id, long long newTick);
-    bool isEmpty();
-    int getSize();
-    void display();
+    bool reschedule(int id, long long newTick) {
+        node* current = head;
+
+        while (current != NULL) {
+
+            if (current->event.id == id) {
+
+                current->event.tick = newTick;  // Change when the event is scheduled.
+
+                return true;
+            }
+
+            current = current->next;
+        }
+
+        return false;
+    }
+
+    bool isEmpty() {
+        return head == NULL;
+    }
+
+    int getSize() {
+        return size;
+    }
+
+    void display() {
+        if (head == NULL) {
+            cout << "The list is empty." << endl;
+            return;
+        }
+
+        node* current = head;
+
+        cout << "\nScheduled Events:\n";
+
+        // Display events in their current insertion order.
+        while (current != NULL) {
+
+            cout << "ID: " << current->event.id
+                 << " | Tick: " << current->event.tick
+                 << " | Sequence: " << current->event.sequence
+                 << " | Type: " << current->event.type
+                 << " | Position: (" << current->event.x
+                 << ", " << current->event.y
+                 << ", " << current->event.z << ")"
+                 << endl;
+
+            current = current->next;
+        }
+    }
 };
