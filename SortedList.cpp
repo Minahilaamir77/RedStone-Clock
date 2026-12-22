@@ -1,17 +1,16 @@
-
 #include <iostream>
 #include "Event.h"
 using namespace std;
 
-struct node {
+struct sortednode {
     Event event;
-    node* next;
+    sortednode* next;
 };
 
 class SortedList {
 private:
-    node* head;
-    node* tail;
+    sortednode* head;
+    sortednode* tail;
     int size;
 
 public:
@@ -23,27 +22,40 @@ public:
     }
 
     ~SortedList() {
-        node* current = head;
+        clear();
+    }
+
+    void clear() {
+        sortednode* current = head;
 
         while (current != NULL) {
-            node* temp = current;
+            sortednode* temp = current;
             current = current->next;
             delete temp;
         }
+
+        head = NULL;
+        tail = NULL;
+        size = 0;
     }
 
     void insert(Event event) {
-        node* newnode = new node;
+        sortednode* check = head;
 
+        while (check != NULL) {
+            if (check->event.id == event.id) {
+                return;
+            }
+
+            check = check->next;
+        }
+
+        sortednode* newnode = new sortednode;
         newnode->event = event;
         newnode->next = NULL;
 
         // Find the correct position using tick and sequence.
-        if (head == NULL ||
-            event.tick < head->event.tick ||
-            (event.tick == head->event.tick &&
-             event.sequence < head->event.sequence)) {
-
+        if (head == NULL || eventBefore(event, head->event)) {
             newnode->next = head;
             head = newnode;
 
@@ -52,13 +64,9 @@ public:
             }
         }
         else {
-            node* current = head;
+            sortednode* current = head;
 
-            while (current->next != NULL &&
-                   (current->next->event.tick < event.tick ||
-                   (current->next->event.tick == event.tick &&
-                    current->next->event.sequence < event.sequence))) {
-
+            while (current->next != NULL && !eventBefore(event, current->next->event)) {
                 current = current->next;
             }
 
@@ -73,10 +81,27 @@ public:
         size++;
     }
 
+    void insertFast(Event event) {
+        sortednode* newnode = new sortednode;
+        newnode->event = event;
+        newnode->next = NULL;
+
+        if (head == NULL) {
+            head = newnode;
+            tail = newnode;
+        }
+        else {
+            tail->next = newnode;
+            tail = newnode;
+        }
+
+        size++;
+    }
+
     Event findNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0, 0};
+            return createEmptyEvent();
         }
 
         return head->event;
@@ -85,10 +110,10 @@ public:
     Event processNext() {
         if (head == NULL) {
             cout << "The list is empty." << endl;
-            return Event{-1, 0, 0, 0, 0, 0, 0, 0}; // Added duration field.
+            return createEmptyEvent(); // Added duration field.
         }
 
-        node* temp = head;
+        sortednode* temp = head;
         Event result = head->event;
 
         head = head->next;
@@ -103,13 +128,11 @@ public:
     }
 
     bool cancel(int id) {
-        node* current = head;
-        node* previous = NULL;
+        sortednode* current = head;
+        sortednode* previous = NULL;
 
         while (current != NULL) {
-
             if (current->event.id == id) {
-
                 if (previous == NULL) {
                     head = current->next;
                 }
@@ -139,12 +162,11 @@ public:
     }
 
     bool reschedule(int id, long long newTick) {
-        node* current = head;
+        sortednode* current = head;
         Event temp;
         bool found = false;
 
         while (current != NULL) {
-
             if (current->event.id == id) {
                 temp = current->event;
                 found = true;
@@ -159,7 +181,6 @@ public:
         }
 
         cancel(id);//as it maintains a chronological order so we delete and reinsert
-
         temp.tick = newTick;
         insert(temp);
 
@@ -180,23 +201,11 @@ public:
             return;
         }
 
-        node* current = head;
-
+        sortednode* current = head;
         cout << "\nScheduled Events:\n";
 
         while (current != NULL) {
-
-            cout << "ID: " << current->event.id
-                 << " | Tick: " << current->event.tick
-                 << " | Duration: " << current->event.duration
-                 << " | Completion Tick: " << current->event.tick + current->event.duration
-                 << " | Sequence: " << current->event.sequence
-                 << " | Type: " << current->event.type
-                 << " | Position: (" << current->event.x
-                 << ", " << current->event.y
-                 << ", " << current->event.z
-                 << ")" << endl;
-
+            displayEvent(current->event);
             current = current->next;
         }
     }
