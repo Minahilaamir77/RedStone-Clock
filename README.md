@@ -1,54 +1,79 @@
-# Redstone Clock
 
-In Minecraft, something has to decide what happens next: when crops grow, furnaces finish and night falls. I'm building three versions of that clock in C++ and racing them to see which one keeps up and which one breaks.
+# RedStone Clock – Timed Event Scheduling
 
-This is my Data Structures semester project (Fall 2026).
+## About the Project
+RedStone Clock is a Minecraft-inspired event scheduler. It schedules game events for future ticks and allows users to add, find, process, cancel and reschedule events.
 
-## What's the problem?
+The project compares three data structures to see how they perform with the same data.
 
-A game world has lots of timed events. Some get cancelled or rescheduled, and the game always needs to know which one is next. How fast that happens depends on the data structure behind it.
+## Data Structures
+- **Unsorted Linked List:** Adds events quickly but takes longer to find the next event.
+- **Sorted Linked List:** Keeps events in order, so the next event is always at the head.
+- **AVL Tree:** Uses balancing to keep searching and insertion efficient.
 
-## The three contestants
+## Project Structure
+- `src/` – C++ source files
+- `data/` – Event dataset
+- `data_scripts/` – Dataset generator
+- `benchmarks/` – Benchmark results and graphs
+- `report/` – Technical report
 
-1. Unsorted singly linked list
-2. Sorted singly linked list
-3. AVL tree
+## How to Run
+Run this from the project folder:
 
-All three are written from scratch.
+```bat
+run.bat
+```
 
-## What I'll measure
+This compiles and starts the program. Make sure `data/redstone_events.csv` is available.
 
-- Insert, find next, process next, cancel and reschedule
-- Execution time (ms) and peak memory (MB)
-- Tested on 50,000+ made-up events
+## Dataset
+The project includes 100,000 synthetic Minecraft-related events.
 
-## Project folders
+To generate the dataset again:
 
-- `src/` : the C++ code
-- `data_scripts/` : makes the event data
-- `benchmarks/` : timing code and results
-- `report/` : the final report
+```bash
+python data_scripts/generate_dataset.py --count 100000 --seed 42 --output data/redstone_events.csv
+```
 
-## How to run it
+## Benchmarking
+The program compares all three structures using different dataset sizes:
 
-Coming soon.
+500, 10,000, 25,000, 50,000 and 100,000 events.
 
-## Results
+It measures:
+- Scheduling
+- Finding the next event
+- Processing events
+- Cancellation
+- Rescheduling
 
-Coming soon.
+Results are saved in `benchmark_results.csv` and `benchmark_memory.csv`.
 
-## Progress
+Python scripts are used to generate graphs from the benchmark results. They require Matplotlib:
 
-- [x] Project set up
-- [ ] Event struct
-- [ ] Unsorted linked list
-- [ ] Sorted linked list
-- [ ] AVL tree
-- [ ] Data generator
-- [ ] Benchmarks
-- [ ] Report
+```bash
+python -m pip install matplotlib
+```
 
-## About me
+## Time Complexity
 
-Minahil, Institute of Space Technology (IST)
-Reg. No: <250901026> | AI-02
+| Operation | Unsorted | Sorted | AVL |
+|---|---|---|---|
+| Schedule | O(1) | O(n) | O(log n) |
+| Find Next | O(n) | O(1) | O(log n) |
+| Process Next | O(n) | O(1) | O(log n) |
+| Cancel | O(n) | O(n) | O(n) |
+| Reschedule | O(n) | O(n) | O(n) |
+
+## Memory
+The program records process peak memory and estimates the memory used by each structure's nodes.
+
+The process peak is shared by the whole program, while node memory is calculated separately for each structure.
+
+## Before Submission
+- Run the final benchmarks.
+- Update the results and graphs.
+- Complete the technical report.
+- Check GitHub commits and release tag.
+- Prepare the final project ZIP.
