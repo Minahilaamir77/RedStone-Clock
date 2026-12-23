@@ -1,0 +1,16 @@
+events,structure,platform,process_peak_working_set_mb,node_storage_estimate_mb
+500,"unsorted list",Windows,44.277,0.027
+500,"sorted list",Windows,44.277,0.027
+500,"avl tree",Windows,44.277,0.034
+10000,"unsorted list",Windows,44.277,0.534
+10000,"sorted list",Windows,44.277,0.534
+10000,"avl tree",Windows,44.277,0.687
+25000,"unsorted list",Windows,44.277,1.335
+25000,"sorted list",Windows,44.277,1.335
+25000,"avl tree",Windows,44.277,1.717
+50000,"unsorted list",Windows,44.277,2.670
+50000,"sorted list",Windows,44.277,2.670
+50000,"avl tree",Windows,44.277,3.433
+100000,"unsorted list",Windows,45.539,5.341
+100000,"sorted list",Windows,45.543,5.341
+100000,"avl tree",Windows,46.965,6.866
