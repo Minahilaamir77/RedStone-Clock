@@ -1,0 +1,98 @@
+activity,structure,big_o,events,time_us
+mixed total,avl tree,-,100000,709669
+reschedule event,avl tree,O(n),100000,362.084
+cancel event,avl tree,O(n),100000,53.5265
+process next,avl tree,O(log n),100000,0.290588
+find next,avl tree,O(log n),100000,0.16653
+schedule event,avl tree,O(log n),100000,0.692059
+mixed total,sorted list,-,100000,1.31645e+06
+reschedule event,sorted list,O(n),100000,618.609
+cancel event,sorted list,O(n),100000,75.4239
+process next,sorted list,O(1),100000,0.142
+find next,sorted list,O(1),100000,0.0284705
+schedule event,sorted list,O(n),100000,40.0902
+mixed total,unsorted list,-,100000,2.05582e+06
+reschedule event,unsorted list,O(n),100000,102.034
+cancel event,unsorted list,O(n),100000,87.4144
+process next,unsorted list,O(n),100000,517.354
+find next,unsorted list,O(n),100000,501.61
+schedule event,unsorted list,O(1),100000,0.445941
+mixed total,avl tree,-,50000,342629
+reschedule event,avl tree,O(n),50000,162.531
+cancel event,avl tree,O(n),50000,37.9686
+process next,avl tree,O(log n),50000,0.150058
+find next,avl tree,O(log n),50000,0.13053
+schedule event,avl tree,O(log n),50000,0.382824
+mixed total,sorted list,-,50000,844271
+reschedule event,sorted list,O(n),50000,344.748
+cancel event,sorted list,O(n),50000,72.6707
+process next,sorted list,O(1),50000,0.118941
+find next,sorted list,O(1),50000,0.0271762
+schedule event,sorted list,O(n),50000,39.5328
+mixed total,unsorted list,-,50000,872055
+reschedule event,unsorted list,O(n),50000,69.7906
+cancel event,unsorted list,O(n),50000,63.0341
+process next,unsorted list,O(n),50000,194.77
+find next,unsorted list,O(n),50000,184.947
+schedule event,unsorted list,O(1),50000,0.215971
+mixed total,avl tree,-,25000,174271
+reschedule event,avl tree,O(n),25000,79.9095
+cancel event,avl tree,O(n),25000,21.7289
+process next,avl tree,O(log n),25000,0.124589
+find next,avl tree,O(log n),25000,0.089353
+schedule event,avl tree,O(log n),25000,0.330118
+mixed total,sorted list,-,25000,452243
+reschedule event,sorted list,O(n),25000,177.553
+cancel event,sorted list,O(n),25000,40.4544
+process next,sorted list,O(1),25000,0.0917644
+find next,sorted list,O(1),25000,0.0288234
+schedule event,sorted list,O(n),25000,23.9487
+mixed total,unsorted list,-,25000,456011
+reschedule event,unsorted list,O(n),25000,43.7506
+cancel event,unsorted list,O(n),25000,40.043
+process next,unsorted list,O(n),25000,95.3408
+find next,unsorted list,O(n),25000,88.7555
+schedule event,unsorted list,O(1),25000,0.175941
+mixed total,avl tree,-,10000,44755.3
+reschedule event,avl tree,O(n),10000,20.6911
+cancel event,avl tree,O(n),10000,4.91718
+process next,avl tree,O(log n),10000,0.101882
+find next,avl tree,O(log n),10000,0.0610586
+schedule event,avl tree,O(log n),10000,0.277735
+mixed total,sorted list,-,10000,186660
+reschedule event,sorted list,O(n),10000,71.3594
+cancel event,sorted list,O(n),10000,15.0569
+process next,sorted list,O(1),10000,0.0578235
+find next,sorted list,O(1),10000,0.0289411
+schedule event,sorted list,O(n),10000,11.6485
+mixed total,unsorted list,-,10000,148673
+reschedule event,unsorted list,O(n),10000,14.3735
+cancel event,unsorted list,O(n),10000,14.2645
+process next,unsorted list,O(n),10000,28.9634
+find next,unsorted list,O(n),10000,29.6172
+schedule event,unsorted list,O(1),10000,0.118206
+mixed total,avl tree,-,500,3325.3
+reschedule event,avl tree,O(n),500,1.24447
+cancel event,avl tree,O(n),500,0.369765
+process next,avl tree,O(log n),500,0.0642356
+find next,avl tree,O(log n),500,0.0338822
+schedule event,avl tree,O(log n),500,0.121853
+mixed total,sorted list,-,500,4058
+reschedule event,sorted list,O(n),500,1.451
+cancel event,sorted list,O(n),500,0.341824
+process next,sorted list,O(1),500,0.0388237
+find next,sorted list,O(1),500,0.026647
+schedule event,sorted list,O(n),500,0.264382
+mixed total,unsorted list,-,500,5475.2
+reschedule event,unsorted list,O(n),500,0.468883
+cancel event,unsorted list,O(n),500,0.339059
+process next,unsorted list,O(n),500,1.193
+find next,unsorted list,O(n),500,1.12841
+schedule event,unsorted list,O(1),500,0.0456765
+process next,avl tree,O(log n),100000,13
+process next,sorted list,O(1),100000,1
+process next,unsorted list,O(n),100000,4065.3
+process next,avl tree,O(log n),100001,16.3
+process next,sorted list,O(1),100001,1.29999
+process next,unsorted list,O(n),100001,4812.4
+schedule event,unsorted list,O(1),100000,2.90002
