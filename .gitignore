@@ -1,0 +1,16 @@
+# Compiled files
+*.exe
+*.o
+*.obj
+*.out
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated benchmark plots and temporary output
+benchmarks/plot_*.png
+*.tmp
+
+# Keep the required dataset and scripts in version control.
