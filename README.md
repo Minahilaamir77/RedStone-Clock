@@ -69,11 +69,4 @@ python -m pip install matplotlib
 ## Memory
 The program records process peak memory and estimates the memory used by each structure's nodes.
 
-The process peak is shared by the whole program, while node memory is calculated separately for each structure.
-
-## Before Submission
-- Run the final benchmarks.
-- Update the results and graphs.
-- Complete the technical report.
-- Check GitHub commits and release tag.
-- Prepare the final project ZIP.
+The process peak is shared by the whole program, while node memory is calculated separately
